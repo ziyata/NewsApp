@@ -1,4 +1,4 @@
-package com.example.newsapp.ui
+package com.example.newsapp.ui.category
 
 import android.os.Bundle
 import android.view.View
@@ -8,6 +8,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.example.newsapp.R
 import com.example.newsapp.databinding.FragmentCategoryBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -32,7 +33,8 @@ class CategoryFragment : Fragment(R.layout.fragment_category) {
 
     private fun setupRecyclerView() {
         categoryAdapter = CategoryAdapter { selectedCategory ->
-            Toast.makeText(requireContext(), "Klik Kategori: $selectedCategory", Toast.LENGTH_SHORT).show()
+            val action = CategoryFragmentDirections.actionCategoryFragmentToSourcesFragment(selectedCategory.lowercase())
+            findNavController().navigate(action)
         }
         binding.rvCategory.adapter = categoryAdapter
     }

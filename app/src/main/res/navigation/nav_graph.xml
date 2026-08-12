@@ -7,7 +7,21 @@
 
     <fragment
         android:id="@+id/categoryFragment"
-        android:name="com.example.newsapp.ui.CategoryFragment"
+        android:name="com.example.newsapp.ui.category.CategoryFragment"
         android:label="Kategori Berita"
-        tools:layout="@layout/fragment_category" />
+        tools:layout="@layout/fragment_category">
+        <action
+            android:id="@+id/action_categoryFragment_to_sourcesFragment"
+            app:destination="@id/sourcesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sourcesFragment"
+        android:name="com.example.newsapp.ui.sources.SourcesFragment"
+        android:label="Sumber Berita"
+        tools:layout="@layout/fragment_sources">
+        <argument
+            android:name="category"
+            app:argType="string" />
+    </fragment>
 </navigation>
