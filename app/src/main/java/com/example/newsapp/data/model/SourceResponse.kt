@@ -1,4 +1,4 @@
-package com.example.newsapp.data
+package com.example.newsapp.data.model
 
 import com.google.gson.annotations.SerializedName
 

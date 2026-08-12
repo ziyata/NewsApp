@@ -1,7 +1,7 @@
 package com.example.newsapp.data.api
 
 import com.example.newsapp.BuildConfig
-import com.example.newsapp.data.SourceResponse
+import com.example.newsapp.data.model.SourceResponse
 import com.example.newsapp.data.model.ArticleResponse
 import retrofit2.Response
 import retrofit2.http.GET
