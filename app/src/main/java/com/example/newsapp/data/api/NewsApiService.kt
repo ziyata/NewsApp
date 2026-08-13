@@ -12,7 +12,7 @@ interface NewsApiService {
     @GET("v2/top-headlines/sources")
     suspend fun getSources(
         @Query("category") category: String,
-        @Query("apiKey") apiKey: String = "be5ad929032d466095e28371e49e0c53"
+        @Query("apiKey") apiKey: String = BuildConfig.NEWS_API_KEY
     ): Response<SourceResponse>
 
     @GET("v2/everything")
@@ -21,6 +21,6 @@ interface NewsApiService {
         @Query("q") query: String? = null,
         @Query("page") page: Int,
         @Query("pageSize") pageSize: Int = 20,
-        @Query("apiKey") apiKey: String = "be5ad929032d466095e28371e49e0c53"
+        @Query("apiKey") apiKey: String = BuildConfig.NEWS_API_KEY
     ): Response<ArticleResponse>
 }
