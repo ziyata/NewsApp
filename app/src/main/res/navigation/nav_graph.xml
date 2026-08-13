@@ -23,5 +23,34 @@
         <argument
             android:name="category"
             app:argType="string" />
+        <action
+            android:id="@+id/action_sourcesFragment_to_articlesFragment"
+            app:destination="@id/articlesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/articlesFragment"
+        android:name="com.example.newsapp.ui.articles.ArticlesFragment"
+        android:label="Daftar Berita"
+        tools:layout="@layout/fragment_articles">
+        <argument
+            android:name="sourceId"
+            app:argType="string" />
+        <argument
+            android:name="sourceName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_articlesFragment_to_webViewFragment"
+            app:destination="@id/webViewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.example.newsapp.ui.webview.WebViewFragment"
+        android:label="Detail Berita"
+        tools:layout="@layout/fragment_web_view">
+        <argument
+            android:name="articleUrl"
+            app:argType="string" />
     </fragment>
 </navigation>

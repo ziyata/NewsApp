@@ -1,7 +1,11 @@
 package com.example.newsapp.data.repository
 
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import com.example.newsapp.data.model.SourceDto
 import com.example.newsapp.data.api.NewsApiService
+import com.example.newsapp.data.model.ArticleDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -24,4 +28,14 @@ class NewsRepository @Inject constructor(
             emit(Result.failure(e))
         }
     }.flowOn(Dispatchers.IO)
+
+    fun getArticlesStream(sourceId: String): Flow<PagingData<ArticleDto>> {
+        return Pager(
+            config = PagingConfig(
+                pageSize = 20,
+                enablePlaceholders = false
+            ),
+            pagingSourceFactory = { ArticlePagingSource(apiService, sourceId) }
+        ).flow
+    }
 }

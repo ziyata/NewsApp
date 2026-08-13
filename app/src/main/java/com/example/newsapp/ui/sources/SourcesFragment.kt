@@ -10,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.example.newsapp.R
 import com.example.newsapp.databinding.FragmentSourcesBinding
@@ -40,7 +41,13 @@ class SourcesFragment : Fragment(R.layout.fragment_sources) {
 
     private fun setupRecyclerView() {
         sourcesAdapter = SourcesAdapter { source ->
-            Toast.makeText(requireContext(), "Sumber dipilih: ${source.name}", Toast.LENGTH_SHORT).show()
+            source.id?.let { id ->
+                val action = SourcesFragmentDirections.actionSourcesFragmentToArticlesFragment(
+                    sourceId = id,
+                    sourceName = source.name
+                )
+                findNavController().navigate(action)
+            } ?: Toast.makeText(requireContext(), "ID Sumber Tidak Valid", Toast.LENGTH_SHORT).show()
         }
         binding.rvSources.adapter = sourcesAdapter
     }
